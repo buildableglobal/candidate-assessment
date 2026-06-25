@@ -1,0 +1,17 @@
+--- a/orchestrator-excerpt.ts
++++ b/orchestrator-excerpt.ts
+@@ -167,13 +167,11 @@ async function callLLM(
+         if (event.type === 'message_start') {
+           inputTokens = event.message?.usage?.input_tokens ?? 0;
+-          cacheCreationTokens = event.message?.usage?.cache_creation_input_tokens ?? 0;
+           cacheReadTokens = event.message?.usage?.cache_read_input_tokens ?? 0;
+         }
+
+         if (event.type === 'content_block_delta' && event.delta?.type === 'text_delta') {
+           content += event.delta.text;
+         }
+
+         if (event.type === 'message_delta') {
+           outputTokens = event.usage?.output_tokens ?? 0;
++          cacheCreationTokens = event.usage?.cache_creation_input_tokens ?? 0;
+         }
